@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X Post Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen hidden">
+        <div class="loading-container">
+            <div class="spinner"></div>
+            <h2>AI is crafting your posts...</h2>
+            <p>This usually takes 10-20 seconds</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1>✨ X Post Generator</h1>
+                <p class="subtitle">Create viral posts powered by AI</p>
+            </div>
+        </header>
+
+        <div class="input-section">
+            <label for="prompt" class="label">What's your topic?</label>
+            <textarea 
+                id="prompt" 
+                placeholder="Enter your topic, idea, or product... (e.g., 'AI tools', 'productivity hacks', 'startup journey')"
+                class="prompt-input"
+            ></textarea>
+            <p class="hint">💡 The more specific, the better the posts</p>
+            <button id="generateBtn" onclick="generatePosts()" class="generate-btn">
+                🚀 Generate 3 Variations
+            </button>
+        </div>
+
+        <div id="results" class="results"></div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
